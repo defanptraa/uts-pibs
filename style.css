@@ -1,0 +1,336 @@
+/* ==============================
+   STYLE.CSS – RESPONSIVE PROFIL MAHASISWA
+   ============================== */
+
+/* ===== RESET & DASAR ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #16213e, #0f3460, #1a1a2e);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== LAYOUT DASAR ===== */
+header, nav, section, aside, footer {
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* ===== HEADER DENGAN FOTO ===== */
+header {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #3cb371;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* ===== MAIN LAYOUT ===== */
+main {
+  display: flex;
+  flex: 1;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* NAV – kiri untuk desktop */
+nav {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  overflow-y: auto;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav li {
+  margin: 10px 0;
+}
+
+nav a {
+  display: block;
+  text-decoration: none;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: #3cb371;
+}
+
+/* ===== SECTION CONTENT ===== */
+section {
+  flex: 2;
+  background: rgba(255, 255, 255, 0.07);
+  overflow-y: auto;
+}
+
+section h2 {
+  color: #3cb371;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  border-bottom: 2px solid rgba(60, 179, 113, 0.3);
+  padding-bottom: 10px;
+}
+
+/* Styling untuk biodata lebih rapi */
+.biodata-content p {
+  margin-bottom: 15px;
+  line-height: 1.8;
+  display: flex;
+  gap: 10px;
+}
+
+.biodata-content .label {
+  font-weight: 600;
+  color: #3cb371;
+  min-width: 130px;
+}
+
+.biodata-content .value {
+  color: #fff;
+}
+
+section ul {
+  margin-left: 20px;
+  line-height: 2;
+}
+
+section ul li {
+  margin-bottom: 10px;
+}
+
+/* ===== ASIDE ===== */
+aside {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  overflow-y: auto;
+}
+
+aside h3 {
+  color: #3cb371;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside ul li {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  border-left: 3px solid #3cb371;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+footer .left,
+footer .right {
+  flex: 1;
+}
+
+footer .center-copy {
+  text-align: center;
+}
+
+footer .right {
+  text-align: right;
+}
+
+/* ==============================
+   MEDIA QUERIES
+   ============================== */
+
+/* SMARTPHONE (≤480px) */
+@media (max-width: 480px) {
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .profile-photo {
+    width: 70px;
+    height: 70px;
+  }
+  
+  main {
+    flex-direction: column;
+    padding: 10px;
+  }
+  
+  nav, section, aside {
+    width: 100%;
+  }
+  
+  nav {
+    order: 1;
+  }
+  
+  section {
+    order: 2;
+  }
+  
+  aside {
+    order: 3;
+  }
+  
+  .biodata-content p {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .biodata-content .label {
+    min-width: auto;
+  }
+  
+  footer {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  footer .center-copy {
+    order: 1;
+  }
+  
+  footer .left {
+    order: 2;
+    text-align: center;
+  }
+  
+  footer .right {
+    order: 3;
+    text-align: center;
+  }
+}
+
+/* TABLET PORTRAIT (481px–768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .profile-header {
+    flex-direction: row;
+    text-align: left;
+  }
+  
+  main {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* NAV full width */
+  nav {
+    width: 100%;
+    order: 1;
+    flex: none;
+    display: flex;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    overflow-x: auto;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 20px;
+  }
+
+  nav li {
+    margin: 0;
+  }
+
+  section {
+    width: 100%;
+    order: 2;
+  }
+
+  aside {
+    width: 100%;
+    order: 3;
+  }
+}
+
+/* TABLET LANDSCAPE (769px–1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  main {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  /* NAV di kiri - 25% */
+  nav {
+    flex: 0 0 25%;
+    width: 25%;
+    order: 1;
+  }
+  
+  /* SECTION di kanan NAV - 75% */
+  section {
+    flex: 0 0 calc(75% - 20px);
+    width: calc(75% - 20px);
+    order: 2;
+  }
+  
+  /* ASIDE di bawah - 100% */
+  aside {
+    flex: 0 0 100%;
+    width: 100%;
+    order: 3;
+  }
+}
+
+/* DESKTOP (≥1025px) */
+@media (min-width: 1025px) {
+  main {
+    flex-direction: row;
+  }
+  
+  nav {
+    flex-basis: 25%;
+  }
+  
+  section {
+    flex-basis: 50%;
+  }
+  
+  aside {
+    flex-basis: 25%;
+  }
+}

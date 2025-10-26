@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="profile-header">
+      <img src="image/foto depun pibs.jpg" alt="Foto Profil" class="profile-photo">
+      <h1>Website depun</h1>
+    </div>
+  </header>
+
+  <main>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showContent('biodata')">Biodata</a></li>
+        <li><a href="#" onclick="showContent('pendidikan')">Pendidikan</a></li>
+        <li><a href="#" onclick="showContent('pengalaman')">Pengalaman</a></li>
+        <li><a href="#" onclick="showContent('keahlian')">Keahlian</a></li>
+        <li><a href="#" onclick="showContent('publikasi')">Publikasi</a></li>
+      </ul>
+    </nav>
+
+    <section id="content">
+      <h2>Biodata</h2>
+      <div class="biodata-content">
+        <p><span class="label">NIM:</span> <span class="value">2024081017</span></p>
+        <p><span class="label">Jurusan:</span> <span class="value">Sistem Informasi</span></p>
+        <p><span class="label">Asal Kampus:</span> <span class="value">Universitas Pembangunan Jaya</span></p>
+        <p><span class="label">Nama:</span> <span class="value">Defan Putra Ramadhan</span></p>
+        <p><span class="label">Agama:</span> <span class="value">Islam</span></p>
+        <p><span class="label">Tanggal Lahir:</span> <span class="value">15 Oktober 2005</span></p>
+        <p><span class="label">Tempat Lahir:</span> <span class="value">Tangerang</span></p>
+      </div>
+    </section>
+
+    <aside>
+      <h3>Hobi</h3>
+      <ul>
+        <li>Sepak Bola</li>
+        <li>Mancing Ikan</li>
+        <li>Membaca Buku</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="left">
+      <p>Twitter: @Defan</p>
+      <p>FB: @Defan</p>
+      <p>IG: @Defanptraa</p>
+    </div>
+    <div class="center-copy">
+      <p>&copy; 2025 | WEB BUATAN DEFAN PUTRA RAMADHAN</p>
+    </div>
+    <div class="right">
+      <p><strong>@DEFAN</strong></p>
+      <small>UTS PIBS</small>
+    </div>
+  </footer>
+
+  <script>
+    function showContent(menu) {
+      const section = document.getElementById('content');
+      let html = '';
+
+      if (menu === 'biodata') {
+        html = `
+          <h2>Biodata</h2>
+           <div class="biodata-content">
+        <p><span class="label">NIM:</span> <span class="value">2024081017</span></p>
+        <p><span class="label">Nama:</span> <span class="value">Defan Putra Ramadhan</span></p>
+        <p><span class="label">Agama:</span> <span class="value">Islam</span></p>
+        <p><span class="label">Tanggal Lahir:</span> <span class="value">15 Oktober 2005</span></p>
+        <p><span class="label">Tempat Lahir:</span> <span class="value">Tangerang</span></p>
+      </div>`;
+      } else if (menu === 'pendidikan') {
+        html = `
+          <h2>Pendidikan</h2>
+          <ul>
+            <li>SMAN 9 KOTA TANGERANG SELATAN </li>
+            <li>Sistem Informasi, Universitas Pembangunan Jaya </li>
+          </ul>`;
+      } else if (menu === 'pengalaman') {
+        html = `
+          <h2>Pengalaman</h2>
+          <ul>
+            <li>Panitia Prima Divisi Kesehatan </li>
+            <li>Panitia Gid Hub Divisi PDD </li>
+          </ul>`;
+      } else if (menu === 'keahlian') {
+        html = `
+          <h2>Keahlian</h2>
+          <ul>
+            <li>Coding VSC</li>
+            <li>FOTOGRAFER</li>
+            <li>EDITING CANVA</li>
+          </ul>`;
+      } else if (menu === 'publikasi') {
+        html = `
+          <h2>Publikasi</h2>
+          <ul>
+            <li>"Analisis Sistem Informasi Akademik" – Jurnal IT 2020</li>
+            <li>"Optimasi Web Responsif" – Konferensi TI 2021</li>
+          </ul>`;
+      }
+
+      section.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
